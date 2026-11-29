@@ -1,35 +1,57 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import { useAuth } from "../context/AuthContext";
 
 export default function HomeScreen() {
+  const router = useRouter();
+
+  // Access the authenticated user and logout function
+  const { user, logout } = useAuth();
+
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Sleep Tracker</Text>
-        <Text style={styles.subtitle}>
-          Track your sleep and build healthier sleep habits.
-        </Text>
-      </View>
+      <Text style={styles.title}>Sleep Tracker</Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Good evening!</Text>
-        <Text style={styles.cardText}>
-          Keep track of your nightly sleep and see your weekly statistics.
-        </Text>
-      </View>
+      {/* Display the authenticated user's name */}
+      <Text style={styles.welcome}>
+        Welcome, {user?.name}!
+      </Text>
 
-      <View style={styles.navigation}>
-        <Link href="/sleep-log" style={styles.button}>
-          <Text style={styles.buttonText}>Log Sleep</Text>
-        </Link>
+      <Text style={styles.subtitle}>
+        Track your sleep and improve your sleeping habits.
+      </Text>
 
-        <Link href="/statistics" style={styles.button}>
-          <Text style={styles.buttonText}>Sleep Statistics</Text>
-        </Link>
-        <Link href="/sleep-list" style={styles.button}>
-          <Text style={styles.buttonText}>Sleep Log List</Text>
-        </Link>
-      </View>
+      {/* Navigate to sleep log entry */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push("/sleep-log")}
+      >
+        <Text style={styles.buttonText}>Sleep Log Entry</Text>
+      </TouchableOpacity>
+
+      {/* Navigate to sleep list */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push("/sleep-list")}
+      >
+        <Text style={styles.buttonText}>View Sleep Logs</Text>
+      </TouchableOpacity>
+
+      {/* Navigate to statistics */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push("/statistics")}
+      >
+        <Text style={styles.buttonText}>Sleep Statistics</Text>
+      </TouchableOpacity>
+
+      {/* Log out the authenticated user */}
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={logout}
+      >
+        <Text style={styles.logoutText}>Logout</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -38,55 +60,50 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
-    justifyContent: 'center',
-    backgroundColor: '#F4F7FB',
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 30,
+    backgroundColor: "#F4F7FB",
+    justifyContent: "center",
   },
   title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#243B53',
+    fontSize: 32,
+    fontWeight: "bold",
+    color: "#243B53",
+    textAlign: "center",
     marginBottom: 10,
+  },
+  welcome: {
+    fontSize: 18,
+    color: "#243B53",
+    textAlign: "center",
+    marginBottom: 15,
   },
   subtitle: {
     fontSize: 16,
-    textAlign: 'center',
-    color: '#627D98',
-    lineHeight: 24,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    padding: 24,
-    borderRadius: 16,
+    color: "#64748B",
+    textAlign: "center",
     marginBottom: 30,
   },
-  cardTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#243B53',
-    marginBottom: 8,
-  },
-  cardText: {
-    fontSize: 16,
-    color: '#627D98',
-    lineHeight: 24,
-  },
-  navigation: {
-    gap: 16,
-  },
   button: {
-    backgroundColor: '#4F6DDE',
-    paddingVertical: 16,
-    borderRadius: 12,
-    textAlign: 'center',
+    backgroundColor: "#4F6DDE",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 15,
   },
   buttonText: {
-    color: '#FFFFFF',
-    fontSize: 17,
-    fontWeight: 'bold',
-    textAlign: 'center',
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  logoutButton: {
+    backgroundColor: "#DC2626",
+    padding: 15,
+    borderRadius: 8,
+    alignItems: "center",
+    marginTop: 20,
+  },
+  logoutText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
