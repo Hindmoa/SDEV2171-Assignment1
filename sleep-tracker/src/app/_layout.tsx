@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { AuthProvider, useAuth } from "../context/AuthContext";
+import { RecordsProvider } from "../context/RecordsContext";
 
 // Manage navigation based on authentication status
 function RootNavigator() {
@@ -29,7 +30,9 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <RecordsProvider>
+        <RootNavigator />
+      </RecordsProvider>
     </AuthProvider>
   );
 }
