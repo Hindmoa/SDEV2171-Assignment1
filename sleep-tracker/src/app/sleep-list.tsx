@@ -1,32 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRecords } from '../context/RecordsContext';
 
 export default function SleepListScreen() {
-  const [entries, setEntries] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    async function fetchSleepEntries() {
-      try {
-        const response = await fetch('http://localhost:3000/sleep-entries');
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch sleep entries');
-        }
-
-        const data = await response.json();
-        setEntries(data);
-      } catch (err) {
-        setError('Unable to load sleep entries.');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchSleepEntries();
-  }, []);
+  // Access sleep entries from shared state
+  const { records: entries, loading, error } = useRecords();
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -36,6 +14,7 @@ export default function SleepListScreen() {
         View your recorded sleep entries.
       </Text>
 
+      {/* Display loading, error or sleep entries */}
       {loading ? (
         <Text>Loading sleep entries...</Text>
       ) : error ? (
@@ -46,9 +25,10 @@ export default function SleepListScreen() {
         entries.map((entry) => (
           <View key={entry.id} style={styles.entryCard}>
             <Text>Date: {entry.date}</Text>
-            <Text>Time to Bed: {entry.bedTime}</Text>
-            <Text>Time Awake: {entry.wakeTime}</Text>
-            <Text>Sleep Quality: {entry.quality}</Text>
+            <Text>Time to Bed: {entry.details?.bedTime ?? 'N/A'}</Text>
+            <Text>Time Awake: {entry.details?.wakeTime ?? 'N/A'}</Text>
+            <Text>Sleep Quality: {entry.details?.quality ?? 'N/A'}</Text>
+            <Text>Sleep Duration: {entry.value} hours</Text>
           </View>
         ))
       )}
