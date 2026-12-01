@@ -136,6 +136,11 @@ export async function createRecord(
     value: number;
     rating: number;
     notes?: string;
+    details?: {
+    bedTime: string;
+    wakeTime: string;
+    quality: string;
+    };
   }
 ) {
   const response = await fetch(`${API_URL}/entries`, {

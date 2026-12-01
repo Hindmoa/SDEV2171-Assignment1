@@ -53,6 +53,32 @@
         "clientType": "Local Business",
         "durationMinutes": 120
       }
+    },
+    {
+      "id": 4,
+      "userId": "user_seed_001",
+      "date": "2026-11-30",
+      "title": "Test delivery",
+      "category": "Food Delivery",
+      "value": 25,
+      "rating": 4,
+      "notes": "Testing protected record creation",
+      "details": {}
+    },
+    {
+      "id": 5,
+      "userId": "user_seed_001",
+      "date": "2026-11-30",
+      "title": "Sleep Log",
+      "category": "Sleep",
+      "value": 8,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "wakeTime": "06:30",
+        "quality": "Good",
+        "bedTime": "22:30"
+      }
     }
   ],
   "sample-entries": [

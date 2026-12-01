@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useAuth } from "./AuthContext";
-import { getRecords } from "../services/api";
+import { getRecords, createRecord } from "../services/api";
 
 // Define the structure of a record
 export type RecordItem = {
@@ -15,12 +15,23 @@ export type RecordItem = {
   details?: object;
 };
 
+// Define the information required to create a record
+type NewRecord = {
+  date: string;
+  title: string;
+  category: string;
+  value: number;
+  rating: number;
+  notes?: string;
+};
+
 // Define the shared records context
 type RecordsContextType = {
   records: RecordItem[];
   setRecords: (records: RecordItem[]) => void;
   addRecord: (record: RecordItem) => void;
   clearRecords: () => void;
+  saveRecord: (record: NewRecord) => Promise<void>;
   loading: boolean;
   error: string;
 };
@@ -89,6 +100,17 @@ export function RecordsProvider({ children }: { children: ReactNode }) {
     setRecords((previousRecords) => [...previousRecords, record]);
   };
 
+    // Save a new record to the backend and update shared state
+    const saveRecord = async (record: NewRecord) => {
+    if (!token) {
+      throw new Error("You must log in first.");
+    }
+
+    const data = await createRecord(token, record);
+
+    // Add the saved record to shared state
+    addRecord(data.record);
+  };
   // Clear records when needed
   const clearRecords = () => {
     setRecords([]);
@@ -101,6 +123,7 @@ export function RecordsProvider({ children }: { children: ReactNode }) {
         setRecords,
         addRecord,
         clearRecords,
+        saveRecord,
         loading,
         error,
       }}
