@@ -10,15 +10,25 @@ import {
   View,
 } from 'react-native';
 
+import { useRecords } from '../context/RecordsContext';
+
 export default function SleepLogScreen() {
   const [date, setDate] = useState('');
   const [bedTime, setBedTime] = useState('');
   const [wakeTime, setWakeTime] = useState('');
   const [quality, setQuality] = useState('');
   const [message, setMessage] = useState('');
+   
+  // Access shared records and submission state
+  const { saveRecord, loading } = useRecords();
+  const [submitting, setSubmitting] = useState(false);
 
   // Validate and submit the sleep entry
-  function handleSubmit() {
+  async function handleSubmit() {
+    if (submitting || loading) {
+      return;
+    }
+
     // Check if any field is empty
     if (!date.trim() || !bedTime.trim() || !wakeTime.trim() || !quality) {
       setMessage('Please fill in all fields.');
@@ -55,7 +65,7 @@ export default function SleepLogScreen() {
     setDate('');
     setBedTime('');
     setWakeTime('');
-    setQuality('');
+    setQuality('');00
   }
 
   return (
@@ -133,11 +143,14 @@ export default function SleepLogScreen() {
 
         {/* Submit Button */}
         <Pressable
-          style={styles.submitButton}
+          style={[ styles.submitButton,
+          (submitting || loading) && { opacity: 0.6 },
+          ]}
           onPress={handleSubmit}
+          disabled={submitting || loading}
         >
           <Text style={styles.submitButtonText}>
-            Submit Sleep Log
+            {submitting ? 'Saving...' : 'Submit Sleep Log'}
           </Text>
         </Pressable>
 
