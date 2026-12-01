@@ -12,7 +12,7 @@ export type RecordItem = {
   value: number;
   rating: number;
   notes?: string;
-  details?: object;
+  details?: Partial<SleepDetails>;
 };
 
 // Define the information required to create a record
@@ -23,6 +23,7 @@ type NewRecord = {
   value: number;
   rating: number;
   notes?: string;
+  details?: SleepDetails;
 };
 
 // Define the shared records context
@@ -70,7 +71,12 @@ export function RecordsProvider({ children }: { children: ReactNode }) {
         const data = await getRecords(token);
 
         if (!cancelled) {
-          setRecords(data);
+          // Keep only sleep records
+          const sleepRecords = data.filter(
+            (record: RecordItem) => record.category === "Sleep"
+          );
+
+          setRecords(sleepRecords);
         }
       } catch (err) {
         if (!cancelled) {
