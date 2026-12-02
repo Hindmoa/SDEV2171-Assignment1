@@ -6,6 +6,20 @@
       "email": "student1@example.com",
       "passwordHash": "$2b$10$GVInFO08JqfkxiqvlsCpfe/KVApLud1JvtpUoLi18B1ix9Ng/Xmke",
       "createdAt": "2026-03-01T12:00:00.000Z"
+    },
+    {
+      "id": "user_1796184580070_1b1oqdlc",
+      "name": "Test Student",
+      "email": "sleeptest@example.com",
+      "passwordHash": "$2b$10$3Ikj5gIzUdquaovefmgjY.LMHTIo9z4z4Ib3dmmm6malY3mquFwR.",
+      "createdAt": "2026-12-02T04:09:40.070Z"
+    },
+    {
+      "id": "user_1796187779532_zqt0rzdy",
+      "name": "hin",
+      "email": "ss@aa.com",
+      "passwordHash": "$2b$10$RDF6PsfI8dIGsHYvACJqXuCdVjQyAyIaL5lQA4ifHTU8DKj6H/PVO",
+      "createdAt": "2026-12-02T05:02:59.532Z"
     }
   ],
   "entries": [
@@ -107,6 +121,21 @@
       "details": {
         "bedTime": "21:00",
         "wakeTime": "06:30",
+        "quality": "Excellent"
+      }
+    },
+    {
+      "id": 8,
+      "userId": "user_1796184580070_1b1oqdlc",
+      "date": "2026-12-01",
+      "title": "Sleep Log",
+      "category": "Sleep",
+      "value": 9,
+      "rating": 5,
+      "notes": "",
+      "details": {
+        "bedTime": "22:00",
+        "wakeTime": "07:00",
         "quality": "Excellent"
       }
     }
