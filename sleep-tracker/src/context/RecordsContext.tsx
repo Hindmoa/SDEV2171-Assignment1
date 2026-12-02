@@ -1,6 +1,6 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useRef, ReactNode, } from "react";
 import { useAuth } from "./AuthContext";
-import { getRecords, createRecord } from "../services/api";
+import { getRecords, createRecord, UnauthorizedError } from "../services/api";
 
 // Define sleep-specific information
 type SleepDetails = {
@@ -51,13 +51,20 @@ const RecordsContext = createContext<RecordsContextType | undefined>(
 
 // Provide shared record state
 export function RecordsProvider({ children }: { children: ReactNode }) {
-  const { token } = useAuth();
+  const { token, logout } = useAuth();
+
+  // Track the current authentication token
+const currentToken = useRef(token);
+
+useEffect(() => {
+  currentToken.current = token;
+}, [token]);
 
   const [records, setRecords] = useState<RecordItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-   // Fetch protected records when the authentication token changes
+  // Fetch protected records when the authentication token changes
   useEffect(() => {
     let cancelled = false;
 
@@ -87,6 +94,14 @@ export function RecordsProvider({ children }: { children: ReactNode }) {
         }
       } catch (err) {
         if (!cancelled) {
+          // Log out when authentication is invalid or expired
+          if (err instanceof UnauthorizedError) {
+            setRecords([]);
+            logout();
+            return;
+          }
+
+          // Display other errors without logging out
           setError(
             err instanceof Error
               ? err.message
@@ -113,17 +128,43 @@ export function RecordsProvider({ children }: { children: ReactNode }) {
     setRecords((previousRecords) => [...previousRecords, record]);
   };
 
-    // Save a new record to the backend and update shared state
+  // Save a new record to the backend and update shared state
+  // Save a new record to the backend and update shared state
     const saveRecord = async (record: NewRecord) => {
-    if (!token) {
-      throw new Error("You must log in first.");
+        if (!token) {
+            throw new Error("You must log in first.");
+        }
+
+     // Store the token used for this request
+    const requestToken = token;
+
+    try {
+        const data = await createRecord(requestToken, record);
+
+        // Ignore responses from previous sessions
+        if (currentToken.current !== requestToken) {
+            return;
+        }
+
+        // Add the saved record to shared state
+        addRecord(data.record);
+    } catch (err) {
+        // Ignore errors from previous sessions
+        if (currentToken.current !== requestToken) {
+            return;
+        }
+
+        // Clear records and log out if the session has expired
+        if (err instanceof UnauthorizedError) {
+            setRecords([]);
+            logout("Session expired. Please log in again.");
+        }
+
+        // Pass the error back to the sleep log form
+        throw err;
     }
+};
 
-    const data = await createRecord(token, record);
-
-    // Add the saved record to shared state
-    addRecord(data.record);
-  };
   // Clear records when needed
   const clearRecords = () => {
     setRecords([]);

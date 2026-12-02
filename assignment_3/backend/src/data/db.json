@@ -79,6 +79,36 @@
         "quality": "Good",
         "bedTime": "22:30"
       }
+    },
+    {
+      "id": 6,
+      "userId": "user_seed_001",
+      "date": "2026-12-01",
+      "title": "Sleep Log",
+      "category": "Sleep",
+      "value": 8,
+      "rating": 4,
+      "notes": "",
+      "details": {
+        "bedTime": "22:00",
+        "wakeTime": "06:00",
+        "quality": "Good"
+      }
+    },
+    {
+      "id": 7,
+      "userId": "user_seed_001",
+      "date": "2026-11-27",
+      "title": "Sleep Log",
+      "category": "Sleep",
+      "value": 9.5,
+      "rating": 5,
+      "notes": "",
+      "details": {
+        "bedTime": "21:00",
+        "wakeTime": "06:30",
+        "quality": "Excellent"
+      }
     }
   ],
   "sample-entries": [

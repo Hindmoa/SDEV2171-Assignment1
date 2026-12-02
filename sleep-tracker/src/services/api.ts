@@ -1,6 +1,14 @@
 // Backend API address
 const API_URL = "http://localhost:4000";
 
+// Custom error for invalid or expired authentication
+export class UnauthorizedError extends Error {
+  constructor() {
+    super("Session expired. Please log in again.");
+    this.name = "UnauthorizedError";
+  }
+}
+
 // Register a new user
 export async function registerUser(
   name: string,
@@ -55,6 +63,11 @@ export async function getCurrentUser(token: string) {
     },
   });
 
+  // Check for invalid or expired authentication
+  if (response.status === 401) {
+    throw new UnauthorizedError();
+  }
+
   const data = await response.json();
 
   if (!response.ok) {
@@ -73,12 +86,12 @@ export async function getRecords(token: string) {
     },
   });
 
-  const data = await response.json();
-
   // Check for invalid or expired authentication
   if (response.status === 401) {
-    throw new Error("Session expired. Please log in again.");
+    throw new UnauthorizedError();
   }
+
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error(data.message || "Unable to retrieve records");
@@ -98,9 +111,9 @@ export async function createRecord(
     rating: number;
     notes?: string;
     details?: {
-    bedTime: string;
-    wakeTime: string;
-    quality: string;
+      bedTime: string;
+      wakeTime: string;
+      quality: string;
     };
   }
 ) {
@@ -113,12 +126,12 @@ export async function createRecord(
     body: JSON.stringify(record),
   });
 
-  const data = await response.json();
-
   // Check for invalid or expired authentication
   if (response.status === 401) {
-    throw new Error("Session expired. Please log in again.");
+    throw new UnauthorizedError();
   }
+
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error(data.message || "Unable to create record");

@@ -11,7 +11,7 @@ import { useAuth } from "../context/AuthContext";
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, sessionMessage } = useAuth();
 
   // Store login form values
   const [email, setEmail] = useState("");
@@ -97,9 +97,12 @@ export default function LoginScreen() {
         </Text>
       </TouchableOpacity>
 
-      {message !== "" && (
-        <Text style={styles.message}>{message}</Text>
-      )}
+      {/* Display login errors or session expiration messages */}
+      {(message || sessionMessage) !== "" && (
+        <Text style={styles.message}>
+          {message || sessionMessage}
+        </Text>
+    )}
 
       <TouchableOpacity
         onPress={() => router.push("/register")}

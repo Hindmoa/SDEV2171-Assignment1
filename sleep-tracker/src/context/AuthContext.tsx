@@ -13,8 +13,9 @@ type AuthContextType = {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
+  sessionMessage: string;
   login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: (message?: string) => void;
 };
 
 // Create the authentication context
@@ -26,6 +27,7 @@ const AuthContext = createContext<AuthContextType | undefined>(
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [sessionMessage, setSessionMessage] = useState("");
 
   // Authenticate the user and store the token
   const login = async (email: string, password: string) => {
@@ -33,12 +35,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     setUser(data.user);
     setToken(data.token);
+
+    // Clear previous session messages after successful login
+    setSessionMessage("");
   };
 
-  // Clear authentication state
-  const logout = () => {
+  // Clear authentication state and store an optional message
+  const logout = (message: string = "") => {
     setUser(null);
     setToken(null);
+    setSessionMessage(message);
   };
 
   return (
@@ -47,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         token,
         isAuthenticated: !!user && !!token,
+        sessionMessage,
         login,
         logout,
       }}

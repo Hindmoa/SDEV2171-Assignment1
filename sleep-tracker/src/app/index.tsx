@@ -48,7 +48,7 @@ export default function HomeScreen() {
       {/* Log out the authenticated user */}
       <TouchableOpacity
         style={styles.logoutButton}
-        onPress={logout}
+        onPress={() =>logout}
       >
         <Text style={styles.logoutText}>Logout</Text>
       </TouchableOpacity>
