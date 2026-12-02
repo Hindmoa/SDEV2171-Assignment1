@@ -63,45 +63,6 @@ export async function getCurrentUser(token: string) {
 
   return data;
 }
-// Log in an existing user
-export async function loginUser(
-  email: string,
-  password: string
-) {
-  const response = await fetch(`${API_URL}/auth/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email, password }),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Login failed");
-  }
-
-  return data;
-}
-
-// Retrieve the authenticated user's information
-export async function getCurrentUser(token: string) {
-  const response = await fetch(`${API_URL}/auth/me`, {
-    method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Unable to retrieve user");
-  }
-
-  return data;
-}
 
 // Retrieve records belonging to the authenticated user
 export async function getRecords(token: string) {

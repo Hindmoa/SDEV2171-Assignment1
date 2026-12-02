@@ -2,6 +2,13 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 import { useAuth } from "./AuthContext";
 import { getRecords, createRecord } from "../services/api";
 
+// Define sleep-specific information
+type SleepDetails = {
+  bedTime: string;
+  wakeTime: string;
+  quality: string;
+};
+
 // Define the structure of a record
 export type RecordItem = {
   id: number;

@@ -58,14 +58,68 @@ export default function SleepLogScreen() {
       return;
     }
 
-    // Successful submission
-    setMessage('Sleep entry submitted successfully!');
+   // Convert bedtime and wake time into minutes
+const [bedHour, bedMinute] = bedTime.split(':').map(Number);
+const [wakeHour, wakeMinute] = wakeTime.split(':').map(Number);
 
-    // Reset the form
-    setDate('');
-    setBedTime('');
-    setWakeTime('');
-    setQuality('');00
+const bedMinutes = bedHour * 60 + bedMinute;
+const wakeMinutes = wakeHour * 60 + wakeMinute;
+
+// Calculate sleep duration
+let duration = wakeMinutes - bedMinutes;
+
+// Handle sleep that continues past midnight
+if (duration < 0) {
+  duration += 24 * 60;
+}
+
+// Convert sleep duration into hours
+const sleepHours = Number((duration / 60).toFixed(2));
+
+// Convert sleep quality into a numerical rating
+const qualityRatings: Record<string, number> = {
+  Poor: 1,
+  Fair: 2,
+  Good: 4,
+  Excellent: 5,
+};
+
+setSubmitting(true);
+setMessage('');
+
+try {
+  // Save the sleep entry to the protected backend
+  await saveRecord({
+    date: date,
+    title: 'Sleep Log',
+    category: 'Sleep',
+    value: sleepHours,
+    rating: qualityRatings[quality],
+    details: {
+      bedTime: bedTime,
+      wakeTime: wakeTime,
+      quality: quality,
+    },
+  });
+
+  // Successful submission
+  setMessage('Sleep entry submitted successfully!');
+
+  // Reset the form
+  setDate('');
+  setBedTime('');
+  setWakeTime('');
+  setQuality('');
+} catch (error) {
+  // Display an error if the submission fails
+  setMessage(
+    error instanceof Error
+      ? error.message
+      : 'Unable to save sleep entry.'
+  );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
