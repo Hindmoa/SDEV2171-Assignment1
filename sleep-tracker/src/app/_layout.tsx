@@ -8,19 +8,22 @@ function RootNavigator() {
 
   return (
     <Stack>
-      {/* Public screens */}
+      {/* Screens available to unauthenticated users */}
       <Stack.Protected guard={!isAuthenticated}>
-        <Stack.Screen name="login" />
+        <Stack.Screen name="index" />
         <Stack.Screen name="register" />
       </Stack.Protected>
 
-      {/* Protected screens */}
+      {/* Screens available to authenticated users */}
       <Stack.Protected guard={isAuthenticated}>
         <Stack.Screen name="index" />
         <Stack.Screen name="sleep-log" />
         <Stack.Screen name="sleep-list" />
         <Stack.Screen name="statistics" />
         <Stack.Screen name="explore" />
+
+      {/* Assignment 4: Sleep Environment camera screen */}
+        <Stack.Screen name="sleep-environment" />
       </Stack.Protected>
     </Stack>
   );
