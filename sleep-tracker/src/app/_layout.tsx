@@ -10,7 +10,7 @@ function RootNavigator() {
     <Stack>
       {/* Screens available to unauthenticated users */}
       <Stack.Protected guard={!isAuthenticated}>
-        <Stack.Screen name="index" />
+        <Stack.Screen name="login" />
         <Stack.Screen name="register" />
       </Stack.Protected>
 

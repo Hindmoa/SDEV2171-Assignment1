@@ -45,6 +45,13 @@ export default function HomeScreen() {
         <Text style={styles.buttonText}>Sleep Statistics</Text>
       </TouchableOpacity>
 
+      {/* Navigate to the Sleep Environment screen */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push("/sleep-environment")}>
+        <Text style={styles.buttonText}>Sleep Environment</Text>
+      </TouchableOpacity>
+
       {/* Log out the authenticated user */}
       <TouchableOpacity
         style={styles.logoutButton}
