@@ -23,7 +23,8 @@ function RootNavigator() {
         <Stack.Screen name="explore" />
 
       {/* Assignment 4: Sleep Environment camera screen */}
-        <Stack.Screen name="sleep-environment" />
+      {/* Configure the Sleep Environment navigation title */}
+        <Stack.Screen name="sleep-environment" options={{ title: "Sleep Environment" }} />
       </Stack.Protected>
     </Stack>
   );
