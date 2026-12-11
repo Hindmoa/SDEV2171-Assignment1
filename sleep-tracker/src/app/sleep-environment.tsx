@@ -56,7 +56,10 @@ export default function SleepEnvironmentScreen() {
         setError("No photo was captured. Please try again.");
       }
     } catch {
-      setError("Unable to capture a photo. Please try again.");
+    // Reset camera readiness and allow the user to retry
+      setCameraReady(false);
+      setCameraFailed(true);
+      setError("Unable to capture a photo. Check camera access and try again.");
     } finally {
       setCapturing(false);
     }
