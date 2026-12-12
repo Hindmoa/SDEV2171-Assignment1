@@ -46,3 +46,68 @@ Testing was performed using actual webcam hardware on a Windows laptop through G
 7. Conclusion
 
 The browser-based hardware tests demonstrated that the application can request camera permission, handle denied access, capture and display photos, and recover from a camera capture failure without crashing.
+
+
+Application Regression Testing
+
+Date: December 11, 2026
+
+1. Testing Environment
+    Device: ASUS Windows laptop
+    Browser: Google Chrome
+    Application: Sleep Tracker
+    Backend: Node.js and Express
+    Frontend: React Native and Expo
+
+2. Regression Testing Results
+
+Test all passed
+    Backend and frontend startup
+    New user registration
+    User login
+    Protected navigation
+    Sleep entry creation
+    Sleep duration calculation across midnight
+    Form validation
+    Backend data retrieval
+    Sleep Statistics display
+    Shared state updates
+    Sleep Environment navigation
+    Camera preview and photo capture
+    Photo removal
+    Existing sleep records preserved after camera use
+    User logout
+    User data isolation
+    Data retrieval after logout and login
+
+3. User Data Isolation
+
+I tested the application using two separate user accounts. The newly registered account initially   displayed no sleep entries, while the previous account retained its five existing records. After creating a sleep entry in the new account, only that account's record was displayed.   
+
+4. Statistics Verification
+
+I created a sleep entry using a bedtime of 22:00, a wake time of 06:00, and an Excellent sleep quality rating.
+
+Statistic	              Expected	          Actual
+Average Sleep Quality	    5.0/ 5	           5.0/ 5
+Average Time to Bed	        22:00	           22:00
+Average Wake Time	        06:00	           06:00
+Total Sleep Entries	          1	                 1
+Average Sleep Duration	    8 hours	           8 hours
+
+
+5. Backend Persistence
+
+After logging out, refreshing the browser, and logging back into the test account, the saved sleep entry was successfully retrieved from the backend. The Sleep List and Sleep Statistics displayed the correct information.
+
+6. Screenshot Evidence
+
+A screenshot showing retrieved sleep entries is included in the screenshots folder.
+
+7. Testing Limitations
+
+Testing was performed on a Windows laptop using Google Chrome and actual webcam hardware. Camera functionality on physical Android and iOS devices has not been verified.
+
+8. Conclusion
+
+Regression testing confirmed that the camera feature works alongside the existing authentication, navigation, sleep entry creation, data retrieval, and statistics functionality. No additional code changes were required based on today's testing results.
