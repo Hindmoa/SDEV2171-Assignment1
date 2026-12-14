@@ -1,5 +1,10 @@
-// Backend API address
-const API_URL = "http://localhost:4000";
+import { Platform } from "react-native";
+
+// Configure the backend API address based on the platform
+const API_URL =
+  Platform.OS === "android"
+    ? "http://10.0.2.2:4000"
+    : "http://localhost:4000";
 
 // Custom error for invalid or expired authentication
 export class UnauthorizedError extends Error {
